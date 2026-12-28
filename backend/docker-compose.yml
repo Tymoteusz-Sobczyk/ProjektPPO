@@ -1,0 +1,47 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: prison_management_db
+    environment:
+      POSTGRES_USER: prison_admin
+      POSTGRES_PASSWORD: prison_password
+      POSTGRES_DB: prison_management
+    ports:
+      - "5432:5432"
+    volumes:
+      - prison_db_data:/var/lib/postgresql/data
+      - ./DataBase/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+      - ./DataBase/seed.sql:/docker-entrypoint-initdb.d/02_seed.sql:ro
+    networks:
+      prison_network:
+        aliases:
+          - db
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U prison_admin -d prison_management"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  pgadmin:
+    image: dpage/pgadmin4
+    container_name: prison_management_pgadmin
+    environment:
+      PGADMIN_DEFAULT_EMAIL: student@example.com
+      PGADMIN_DEFAULT_PASSWORD: student
+    ports:
+      - "8080:80"
+    networks:
+      - prison_network
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  prison_db_data:
+    external: true
+    name: bazadanych_prison_db_data
+
+networks:
+  prison_network:
+    external: true
+    name: prison_management_network

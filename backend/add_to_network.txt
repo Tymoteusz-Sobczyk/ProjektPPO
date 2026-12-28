@@ -1,0 +1,8 @@
+1.Utworzenie sieci:
+docker network create prison_management_network
+
+2. Uruchomienie projektu:
+docker compose up -d
+
+3. Sprawdzanie czy sieć istnieje:
+docker network ls

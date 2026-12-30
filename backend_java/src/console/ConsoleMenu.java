@@ -2,6 +2,7 @@ package console;
 
 import java.util.Scanner;
 
+import exceptions.InvalidCredentialsException;
 import models.*;
 import repositories.ICellRepository;
 import repositories.IPrisonerRepository;
@@ -55,18 +56,19 @@ public class ConsoleMenu {
         System.out.print("Haslo: ");
         String password = scanner.nextLine().trim();
 
-        User currentUser = authService.login(login, password);
-        if (currentUser == null) {
-            System.out.println("Bledny login lub haslo.");
-            return;
-        }
+        try {
+            User currentUser = authService.login(login, password);
 
-        if (currentUser.getRole().equals(UserRole.ADMIN)) {
-            ConsoleAdmin.menu(scanner);
-        } else if (currentUser.getRole().equals(UserRole.EMPLOYEE)) {
-            ConsoleEmployee.menu(scanner);
-        } else if (currentUser.getRole().equals(UserRole.PRISONER)) {
-            ConsolePrisoner.menu(scanner);
+            if (currentUser.getRole().equals(UserRole.ADMIN)) {
+                ConsoleAdmin.menu(scanner);
+            } else if (currentUser.getRole().equals(UserRole.EMPLOYEE)) {
+                ConsoleEmployee.menu(scanner);
+            } else if (currentUser.getRole().equals(UserRole.PRISONER)) {
+                ConsolePrisoner.menu(scanner);
+            }
+        } catch (InvalidCredentialsException e) {
+            System.out.println("Błąd logowania: " + e.getMessage());
         }
     }
+
 }

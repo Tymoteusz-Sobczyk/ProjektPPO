@@ -1,6 +1,7 @@
 package services;
 
-import models.*;
+import exceptions.InvalidCredentialsException;
+import models.User;
 import repositories.IUserRepository;
 
 public class AuthService implements IAuthService {
@@ -14,10 +15,18 @@ public class AuthService implements IAuthService {
     @Override
     public User login(String login, String password) {
         if (login == null || login.isBlank() || password == null || password.isBlank()) {
-            return null;
+            throw new InvalidCredentialsException("Login i hasło nie mogą być puste.");
         }
-        else {
-            return userRepository.login(login, password);
+
+        User user = userRepository.login(login, password);
+        if (user == null) {
+            throw new InvalidCredentialsException("Nieprawidłowy login lub hasło.");
         }
+
+        if (!user.isActive()) {
+            throw new InvalidCredentialsException("Twoje konto jest zablokowane.");
+        }
+
+        return user;
     }
 }

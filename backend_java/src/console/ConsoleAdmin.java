@@ -7,7 +7,7 @@ public class ConsoleAdmin {
     public static void menu(Scanner scanner) {
         while (true) {
             System.out.println("\n=== MENU ADMINISTRATORA ===");
-            System.out.println("1. Użytkownicy (lista / aktywacja / zmiana roli)");
+            System.out.println("1. Użytkownicy (lista / aktywacja / zmiana roli / zmiana hasła)");
             System.out.println("2. Pracownicy (lista / dodanie)");
             System.out.println("3. Więźniowie i wyroki (lista / status wyroku)");
             System.out.println("4. Cele (lista / zmiana statusu)");
@@ -39,6 +39,7 @@ public class ConsoleAdmin {
             System.out.println("1. Lista użytkowników");
             System.out.println("2. Aktywuj / dezaktywuj konto");
             System.out.println("3. Zmień rolę użytkownika");
+            System.out.println("4. Zmień hasło użytkownika");
             System.out.println("0. Wróć");
             System.out.print("Wybor: ");
 
@@ -47,6 +48,7 @@ public class ConsoleAdmin {
                 case "1" -> System.out.println("[TODO] userService.getAllUsers()");
                 case "2" -> System.out.println("[TODO] userService.toggleUserActive(userId)");
                 case "3" -> System.out.println("[TODO] userService.changeUserRole(userId, newRole)");
+                case "4" -> System.out.println("[TODO] userService.changeUserPassword(userId, newPassword)");
                 case "0" -> {
                     return;
                 }

@@ -1,1 +1,7 @@
 build
+
+# Java / IntelliJ
+out/
+.idea/
+*.iml
+*.class

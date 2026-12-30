@@ -44,15 +44,91 @@
 
     <div id="main-container">
         <aside id="left" class="side-bar">
-            <p>Strefa z odnośnikami do wszystkich funkcjonalności naszej strony</p>
+            <ul>
+                <li><a href="na_razie_nigdzie_:]">Cele do sprawdzenia</a></li>
+                <li><a href="na_razie_nigdzie_:]">Generator raportów</a></li>
+                <li><a href="na_razie_nigdzie_:]">Donosy</a></li>
+                <li><a href="na_razie_nigdzie_:]">Ranking frajerów</a></li>
+                <li><a href="na_razie_nigdzie_:]">Lista więźniów</a></li>
+            </ul>
         </aside>
 
         <section id="center">
-            <p>Strefa z "wiadomościami", powiadomienia z więzienia, wydarzenia w stylu:
-                <br>-dodanie, usunięcie więźnia.
-                <br>-wydarzenia z życia więziennego
-                <br>-donosy
-            </p>
+            <div class="news-header">
+                <h2>Kronika więzienna - przykładowe newsy</h2>
+                <span class="news-count">9 wpisów (jakoś dynamicznie to będę zmieniał w skrypcie)</span>
+            </div>
+
+            <div class="news" role="feed" aria-label="Wiadomości z więzienia">
+
+                <!-- Pojedyńczy article to pojedyńczy "news" na stronie -->
+                <article class="news-item news-item--alert">
+                    <div class="news-meta">
+                        <span class="news-tag">Ruch</span>
+                        <time datetime="2026-12-30T13:10">13:10</time>
+                    </div>
+                    <p class="news-text">Dodano nowego więźnia do bloku B.</p>
+                </article>
+
+                <article class="news-item">
+                    <div class="news-meta">
+                        <span class="news-tag">Wydarzenie</span>
+                        <time datetime="2026-12-30T11:45">11:45</time>
+                    </div>
+                    <p class="news-text">Apel poranny zakończony bez incydentów.</p>
+                </article>
+                <article class="news-item news-item--report">
+                    <div class="news-meta">
+                        <span class="news-tag">Donos</span>
+                        <time datetime="2026-12-30T09:20">09:20</time>
+                    </div>
+                    <p class="news-text">Wpłynął nowy donos dotyczący kontrabandy w pralni.</p>
+                </article>
+                <article class="news-item news-item--alert">
+                    <div class="news-meta">
+                        <span class="news-tag">Ruch</span>
+                        <time datetime="2026-12-30T13:10">13:10</time>
+                    </div>
+                    <p class="news-text">Dodano nowego więźnia do bloku B.</p>
+                </article>
+
+                <article class="news-item">
+                    <div class="news-meta">
+                        <span class="news-tag">Wydarzenie</span>
+                        <time datetime="2026-12-30T11:45">11:45</time>
+                    </div>
+                    <p class="news-text">Apel poranny zakończony bez incydentów.</p>
+                </article>
+                <article class="news-item news-item--report">
+                    <div class="news-meta">
+                        <span class="news-tag">Donos</span>
+                        <time datetime="2026-12-30T09:20">09:20</time>
+                    </div>
+                    <p class="news-text">Wpłynął nowy donos dotyczący kontrabandy w pralni.</p>
+                </article>
+                <article class="news-item news-item--alert">
+                    <div class="news-meta">
+                        <span class="news-tag">Ruch</span>
+                        <time datetime="2026-12-30T13:10">13:10</time>
+                    </div>
+                    <p class="news-text">Dodano nowego więźnia do bloku B.</p>
+                </article>
+
+                <article class="news-item">
+                    <div class="news-meta">
+                        <span class="news-tag">Wydarzenie</span>
+                        <time datetime="2026-12-30T11:45">11:45</time>
+                    </div>
+                    <p class="news-text">Apel poranny zakończony bez incydentów.</p>
+                </article>
+                <article class="news-item news-item--report">
+                    <div class="news-meta">
+                        <span class="news-tag">Donos</span>
+                        <time datetime="2026-12-30T09:20">09:20</time>
+                    </div>
+                    <p class="news-text">Wpłynął nowy donos dotyczący kontrabandy w pralni.</p>
+                </article>
+            </div>
         </section>
 
         <aside id="right" class="side-bar">

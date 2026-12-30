@@ -14,8 +14,9 @@ public class ConsoleEmployee {
             System.out.println("6. Audit logs (podgląd)");
             System.out.println("0. Wyloguj");
             System.out.print("Wybor: ");
-/*
+
             String choice = scanner.nextLine().trim();
+            /*
             switch (choice) {
                 case "1" -> ;
                 case "2" -> ;

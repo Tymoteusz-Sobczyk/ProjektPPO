@@ -4,7 +4,7 @@ const cancel_button = document.getElementById('cancel-button')!;
 const clock_element = document.getElementById('clock')!;
 const date_element = document.getElementById('date')!;
 
-// Updating on-page clock every 10 seconds + date if the time is 00:01
+// Updating on-page clock + date if the time is 00:01
 function updateClockDate() {
     let dateTime = new Date().toLocaleString();
     console.log(dateTime);
@@ -53,3 +53,6 @@ loginForm.onsubmit = (event) => {
     console.log(LoginData);
 }
 
+function cancelLogin() {
+    loginForm.style.display = 'none';
+}

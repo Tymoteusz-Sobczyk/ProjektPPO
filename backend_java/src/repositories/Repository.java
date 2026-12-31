@@ -18,6 +18,10 @@ public abstract class Repository<T, ID> implements IRepository<T, ID> {
         this.tableName = tableName;
     }
 
+    // Każda tabela ma inne kolumny przy INSERT/UPDATE, więc save zostaje do napisania w konkretnej klasie
+    @Override
+    public abstract T save(T entity);
+
     // Każda konkretna klasa (np. CellRepository) powie tylko, jak złożyć obiekt z wiersza bazy
     protected abstract T mapRow(ResultSet rs) throws SQLException;
 
@@ -40,7 +44,7 @@ public abstract class Repository<T, ID> implements IRepository<T, ID> {
     @Override
     public List<T> findAll() {
         List<T> result = new ArrayList<>();
-        String sql = "SELECT * FROM " + tableName;
+        String sql = "SELECT * FROM " + tableName + " ORDER BY id ASC";
         try (PreparedStatement ps = connection.prepareStatement(sql);
              ResultSet rs = ps.executeQuery()) {
             while (rs.next()) {
@@ -62,8 +66,4 @@ public abstract class Repository<T, ID> implements IRepository<T, ID> {
             System.out.println("Błąd SQL w deleteById (" + tableName + "): " + e.getMessage());
         }
     }
-
-    // Każda tabela ma inne kolumny przy INSERT/UPDATE, więc save zostaje do napisania w konkretnej klasie
-    @Override
-    public abstract T save(T entity);
 }

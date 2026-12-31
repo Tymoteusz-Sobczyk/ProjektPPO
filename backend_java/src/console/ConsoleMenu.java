@@ -1,34 +1,50 @@
 package console;
 
-import java.util.Scanner;
-
 import exceptions.InvalidCredentialsException;
-import models.*;
-import repositories.ICellRepository;
-import repositories.IPrisonerRepository;
-import repositories.IUserRepository;
+import models.User;
+import models.UserRole;
 import services.*;
+
+import java.util.Scanner;
 
 public class ConsoleMenu {
 
     private final Scanner scanner;
     private final IAuthService authService;
-    private final IUserRepository userRepository;
-    private final IPrisonerRepository prisonerRepository;
-    private final ICellRepository cellRepository;
+    private final IUserService userService;
+    private final IEmployerService employerService;
+    private final IPrisonerService prisonerService;
+    private final ICellService cellService;
+    private final ISentenceService sentenceService;
+    private final ICrimeService crimeService;
+    private final IDenunciationService denunciationService;
+    private final IReportService reportService;
+    private final IAuditLogService auditLogService;
 
     public ConsoleMenu(
             Scanner scanner,
             IAuthService authService,
-            IUserRepository userRepository,
-            IPrisonerRepository prisonerRepository,
-            ICellRepository cellRepository
+            IUserService userService,
+            IEmployerService employerService,
+            IPrisonerService prisonerService,
+            ICellService cellService,
+            ISentenceService sentenceService,
+            ICrimeService crimeService,
+            IDenunciationService denunciationService,
+            IReportService reportService,
+            IAuditLogService auditLogService
     ) {
         this.scanner = scanner;
         this.authService = authService;
-        this.userRepository = userRepository;
-        this.prisonerRepository = prisonerRepository;
-        this.cellRepository = cellRepository;
+        this.userService = userService;
+        this.employerService = employerService;
+        this.prisonerService = prisonerService;
+        this.cellService = cellService;
+        this.sentenceService = sentenceService;
+        this.crimeService = crimeService;
+        this.denunciationService = denunciationService;
+        this.reportService = reportService;
+        this.auditLogService = auditLogService;
     }
 
     public void start() {
@@ -60,11 +76,40 @@ public class ConsoleMenu {
             User currentUser = authService.login(login, password);
 
             if (currentUser.getRole().equals(UserRole.ADMIN)) {
-                ConsoleAdmin.menu(scanner);
+                new ConsoleAdmin(
+                        scanner,
+                        currentUser,
+                        userService,
+                        employerService,
+                        prisonerService,
+                        sentenceService,
+                        cellService,
+                        reportService,
+                        denunciationService,
+                        auditLogService
+                ).menu();
             } else if (currentUser.getRole().equals(UserRole.EMPLOYEE)) {
-                ConsoleEmployee.menu(scanner);
+                new ConsoleEmployee(
+                        scanner,
+                        currentUser,
+                        employerService,
+                        prisonerService,
+                        cellService,
+                        crimeService,
+                        sentenceService,
+                        denunciationService,
+                        reportService
+                ).menu();
             } else if (currentUser.getRole().equals(UserRole.PRISONER)) {
-                ConsolePrisoner.menu(scanner);
+                new ConsolePrisoner(
+                        scanner,
+                        currentUser,
+                        prisonerService,
+                        cellService,
+                        sentenceService,
+                        crimeService,
+                        denunciationService
+                ).menu();
             }
         } catch (InvalidCredentialsException e) {
             System.out.println("Błąd logowania: " + e.getMessage());

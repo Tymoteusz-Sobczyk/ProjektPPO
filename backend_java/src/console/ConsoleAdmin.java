@@ -1,10 +1,49 @@
 package console;
 
+import models.*;
+import services.*;
+
+import java.time.LocalDate;
 import java.util.Scanner;
 
 public class ConsoleAdmin {
 
-    public static void menu(Scanner scanner) {
+    private final Scanner scanner;
+    private final User currentUser;
+    private final IUserService userService;
+    private final IEmployerService employerService;
+    private final IPrisonerService prisonerService;
+    private final ISentenceService sentenceService;
+    private final ICellService cellService;
+    private final IReportService reportService;
+    private final IDenunciationService denunciationService;
+    private final IAuditLogService auditLogService;
+
+    public ConsoleAdmin(
+            Scanner scanner,
+            User currentUser,
+            IUserService userService,
+            IEmployerService employerService,
+            IPrisonerService prisonerService,
+            ISentenceService sentenceService,
+            ICellService cellService,
+            IReportService reportService,
+            IDenunciationService denunciationService,
+            IAuditLogService auditLogService
+    ) {
+        this.scanner = scanner;
+        this.currentUser = currentUser;
+        this.userService = userService;
+        this.employerService = employerService;
+        this.prisonerService = prisonerService;
+        this.sentenceService = sentenceService;
+        this.cellService = cellService;
+        this.reportService = reportService;
+        this.denunciationService = denunciationService;
+        this.auditLogService = auditLogService;
+    }
+
+    public void menu() {
         while (true) {
             System.out.println("\n=== MENU ADMINISTRATORA ===");
             System.out.println("1. Użytkownicy (lista / aktywacja / zmiana roli / zmiana hasła)");
@@ -19,12 +58,12 @@ public class ConsoleAdmin {
             String choice = scanner.nextLine().trim();
 
             switch (choice) {
-                case "1" -> menuUsers(scanner);
-                case "2" -> menuEmployees(scanner);
-                case "3" -> menuPrisonersAndSentences(scanner);
-                case "4" -> menuCells(scanner);
-                case "5" -> menuReportsAndDenunciations(scanner);
-                case "6" -> menuAuditLogs(scanner);
+                case "1" -> menuUsers();
+                case "2" -> menuEmployees();
+                case "3" -> menuPrisonersAndSentences();
+                case "4" -> menuCells();
+                case "5" -> menuReportsAndDenunciations();
+                case "6" -> menuAuditLogs();
                 case "0" -> {
                     return;
                 }
@@ -33,7 +72,7 @@ public class ConsoleAdmin {
         }
     }
 
-    private static void menuUsers(Scanner scanner) {
+    private void menuUsers() {
         while (true) {
             System.out.println("\n=== UŻYTKOWNICY ===");
             System.out.println("1. Lista użytkowników");
@@ -44,20 +83,44 @@ public class ConsoleAdmin {
             System.out.print("Wybor: ");
 
             String choice = scanner.nextLine().trim();
-            switch (choice) {
-                case "1" -> System.out.println("[TODO] userService.getAllUsers()");
-                case "2" -> System.out.println("[TODO] userService.toggleUserActive(userId)");
-                case "3" -> System.out.println("[TODO] userService.changeUserRole(userId, newRole)");
-                case "4" -> System.out.println("[TODO] userService.changeUserPassword(userId, newPassword)");
-                case "0" -> {
-                    return;
+            try {
+                switch (choice) {
+                    case "1" -> userService.getAllUsers().forEach(System.out::println);
+                    case "2" -> {
+                        System.out.print("Podaj ID użytkownika: ");
+                        int userId = Integer.parseInt(scanner.nextLine().trim());
+                        userService.toggleUserActive(userId);
+                        System.out.println("Zmieniono status aktywności konta.");
+                    }
+                    case "3" -> {
+                        System.out.print("Podaj ID użytkownika: ");
+                        int userId = Integer.parseInt(scanner.nextLine().trim());
+                        System.out.print("Nowa rola (ADMIN / EMPLOYEE): ");
+                        UserRole newRole = UserRole.valueOf(scanner.nextLine().trim().toUpperCase());
+                        userService.changeUserRole(userId, newRole);
+                        System.out.println("Zmieniono rolę użytkownika.");
+                    }
+                    case "4" -> {
+                        System.out.print("Podaj ID użytkownika: ");
+                        int userId = Integer.parseInt(scanner.nextLine().trim());
+                        System.out.print("Podaj nowe hasło: ");
+                        String newPassword = scanner.nextLine().trim();
+                        userService.changeUserPassword(userId, newPassword);
+                        System.out.println("Hasło zostało zaktualizowane.");
+                    }
+                    case "0" -> {
+                        return;
+                    }
+                    default -> System.out.println("Niepoprawna opcja.");
                 }
-                default -> System.out.println("Niepoprawna opcja.");
+            } catch (Exception e) {
+                System.out.println("Błąd: " + e.getMessage());
             }
         }
     }
 
-    private static void menuEmployees(Scanner scanner) {
+
+    private void menuEmployees() {
         while (true) {
             System.out.println("\n=== PRACOWNICY ===");
             System.out.println("1. Lista pracowników");
@@ -68,7 +131,27 @@ public class ConsoleAdmin {
             String choice = scanner.nextLine().trim();
             switch (choice) {
                 case "1" -> System.out.println("[TODO] employerService.getAllEmployers()");
-                case "2" -> System.out.println("[TODO] employerService.addEmployer(...)");
+                case "2" -> {
+                    System.out.print("Login: ");
+                    String login = scanner.nextLine().trim();
+                    System.out.print("Hasło: ");
+                    String password = scanner.nextLine().trim();
+                    System.out.print("Imię: ");
+                    String name = scanner.nextLine().trim();
+                    System.out.print("Nazwisko: ");
+                    String surname = scanner.nextLine().trim();
+                    System.out.print("Data urodzenia (RRRR-MM-DD): ");
+                    LocalDate birthday = LocalDate.parse(scanner.nextLine().trim());
+                    System.out.print("Stanowisko: ");
+                    String position = scanner.nextLine().trim();
+
+                    try {
+                        employerService.addEmployer(login, password, name, surname, birthday, position);
+                        System.out.println("Dodano pracownika!");
+                    } catch (Exception e) {
+                        System.out.println("Błąd: " + e.getMessage());
+                    }
+                }
                 case "0" -> {
                     return;
                 }
@@ -77,7 +160,7 @@ public class ConsoleAdmin {
         }
     }
 
-    private static void menuPrisonersAndSentences(Scanner scanner) {
+    private void menuPrisonersAndSentences() {
         while (true) {
             System.out.println("\n=== WIĘŹNIOWIE I WYROKI ===");
             System.out.println("1. Lista więźniów");
@@ -99,7 +182,7 @@ public class ConsoleAdmin {
         }
     }
 
-    private static void menuCells(Scanner scanner) {
+    private void menuCells() {
         while (true) {
             System.out.println("\n=== CELE ===");
             System.out.println("1. Lista wszystkich cel");
@@ -119,7 +202,7 @@ public class ConsoleAdmin {
         }
     }
 
-    private static void menuReportsAndDenunciations(Scanner scanner) {
+    private void menuReportsAndDenunciations() {
         while (true) {
             System.out.println("\n=== RAPORTY I DONOSY ===");
             System.out.println("1. Podgląd wszystkich raportów");
@@ -139,7 +222,7 @@ public class ConsoleAdmin {
         }
     }
 
-    private static void menuAuditLogs(Scanner scanner) {
+    private void menuAuditLogs() {
         while (true) {
             System.out.println("\n=== AUDIT LOGS ===");
             System.out.println("1. Pokaż wszystkie logi audytowe");
@@ -149,8 +232,12 @@ public class ConsoleAdmin {
 
             String choice = scanner.nextLine().trim();
             switch (choice) {
-                case "1" -> System.out.println("[TODO] auditLogService.getAllLogs()");
-                case "2" -> System.out.println("[TODO] auditLogService.getLogsByUserId(userId)");
+                case "1" -> auditLogService.getAllLogs().forEach(System.out::println);
+                case "2" -> {
+                    System.out.println("Podaj ID użytkownika: ");
+                    int userID = Integer.parseInt(scanner.nextLine().trim());
+                    auditLogService.getLogsByUserId(userID).forEach(System.out::println);
+                }
                 case "0" -> {
                     return;
                 }

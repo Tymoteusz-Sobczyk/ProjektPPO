@@ -1,10 +1,45 @@
 package console;
 
+import models.User;
+import services.*;
+
 import java.util.Scanner;
 
 public class ConsoleEmployee {
 
-    public static void menu(Scanner scanner) {
+    private final Scanner scanner;
+    private final User currentUser;
+    private final IEmployerService employerService;
+    private final IPrisonerService prisonerService;
+    private final ICellService cellService;
+    private final ICrimeService crimeService;
+    private final ISentenceService sentenceService;
+    private final IDenunciationService denunciationService;
+    private final IReportService reportService;
+
+    public ConsoleEmployee(
+            Scanner scanner,
+            User currentUser,
+            IEmployerService employerService,
+            IPrisonerService prisonerService,
+            ICellService cellService,
+            ICrimeService crimeService,
+            ISentenceService sentenceService,
+            IDenunciationService denunciationService,
+            IReportService reportService
+    ) {
+        this.scanner = scanner;
+        this.currentUser = currentUser;
+        this.employerService = employerService;
+        this.prisonerService = prisonerService;
+        this.cellService = cellService;
+        this.crimeService = crimeService;
+        this.sentenceService = sentenceService;
+        this.denunciationService = denunciationService;
+        this.reportService = reportService;
+    }
+
+    public void menu() {
         while (true) {
             System.out.println("\n=== MENU PRACOWNIKA ===");
             System.out.println("1. Więźniowie (lista / wyszukaj / dodaj nowego)");
@@ -19,12 +54,12 @@ public class ConsoleEmployee {
             String choice = scanner.nextLine().trim();
 
             switch (choice) {
-                case "1" -> menuPrisoners(scanner);
-                case "2" -> menuCells(scanner);
-                case "3" -> menuCrimesAndSentences(scanner);
-                case "4" -> menuInspections(scanner);
-                case "5" -> menuDenunciations(scanner);
-                case "6" -> menuReports(scanner);
+                case "1" -> menuPrisoners();
+                case "2" -> menuCells();
+                case "3" -> menuCrimesAndSentences();
+                case "4" -> menuInspections();
+                case "5" -> menuDenunciations();
+                case "6" -> menuReports();
                 case "0" -> {
                     return;
                 }
@@ -33,7 +68,7 @@ public class ConsoleEmployee {
         }
     }
 
-    private static void menuPrisoners(Scanner scanner) {
+    private void menuPrisoners() {
         while (true) {
             System.out.println("\n=== WIĘŹNIOWIE ===");
             System.out.println("1. Lista");
@@ -55,7 +90,7 @@ public class ConsoleEmployee {
         }
     }
 
-    private static void menuCells(Scanner scanner) {
+    private void menuCells() {
         while (true) {
             System.out.println("\n=== PRZYPISANIE DO CELI ===");
             System.out.println("1. Przypisz więźnia do celi");
@@ -77,7 +112,7 @@ public class ConsoleEmployee {
         }
     }
 
-    private static void menuCrimesAndSentences(Scanner scanner) {
+    private void menuCrimesAndSentences() {
         while (true) {
             System.out.println("\n=== PRZEWINIENIA I WYROKI ===");
             System.out.println("1. Dodaj przewinienie więźniowi");
@@ -97,7 +132,7 @@ public class ConsoleEmployee {
         }
     }
 
-    private static void menuInspections(Scanner scanner) {
+    private void menuInspections() {
         while (true) {
             System.out.println("\n=== INSPEKCJE CEL ===");
             System.out.println("1. Dodaj protokół inspekcji");
@@ -107,8 +142,8 @@ public class ConsoleEmployee {
 
             String choice = scanner.nextLine().trim();
             switch (choice) {
-                case "1" -> System.out.println("[TODO] inspectionService.addInspection(...)");
-                case "2" -> System.out.println("[TODO] inspectionService.getAllInspections()");
+                case "1" -> System.out.println("[TODO] cellService.addInspection(...)");
+                case "2" -> System.out.println("[TODO] cellService.getAllInspections()");
                 case "0" -> {
                     return;
                 }
@@ -117,7 +152,7 @@ public class ConsoleEmployee {
         }
     }
 
-    private static void menuDenunciations(Scanner scanner) {
+    private void menuDenunciations() {
         while (true) {
             System.out.println("\n=== DONOSY ===");
             System.out.println("1. Pokaż oczekujące donosy");
@@ -137,7 +172,7 @@ public class ConsoleEmployee {
         }
     }
 
-    private static void menuReports(Scanner scanner) {
+    private void menuReports() {
         while (true) {
             System.out.println("\n=== RAPORTY ===");
             System.out.println("1. Generuj raport obłożenia cel");

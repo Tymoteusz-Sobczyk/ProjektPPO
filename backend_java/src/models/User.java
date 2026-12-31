@@ -53,6 +53,11 @@ public class User {
 
     @Override
     public String toString() {
-        return "User #" + id + " (" + login + ", role=" + role + ", active=" + active + ")";
+        return String.format("Użytkownik nr.%-3d %-22s rola: %-10s aktywny: %s",
+                id,
+                login + ",",
+                role + ",",
+                active
+        );
     }
 }

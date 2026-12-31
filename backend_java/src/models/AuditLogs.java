@@ -21,6 +21,14 @@ public class AuditLogs {
         this.createdAt = createdAt;
     }
 
+    public AuditLogs(Integer userId, String action, String tableName, Integer recordId, String details) {
+        this.userId = userId;
+        this.action = action;
+        this.tableName = tableName;
+        this.recordId = recordId;
+        this.details = details;
+    }
+
     public int getId() {return id;}
     public Integer getUserId() {return userId;}
     public String getAction() {return action;}
@@ -31,15 +39,13 @@ public class AuditLogs {
 
     @Override
     public String toString() {
-        return "Log audytu {" +
-                "ID=" + id +
-                ", ID użytkownika=" + (userId != null ? userId : "brak") +
-                ", akcja='" + action + '\'' +
-                ", tabela='" + tableName + '\'' +
-                ", ID rekordu=" + (recordId != null ? recordId : "brak") +
-                ", szczegóły='" + details + '\'' +
-                ", data utworzenia=" + createdAt +
-                '}';
+        return "Log audytu nr. " + id +
+                ", ID użytkownika: " + (userId != null ? userId : "brak") +
+                ", akcja: '" + action + '\'' +
+                ", tabela: '" + tableName + '\'' +
+                ", ID rekordu: " + (recordId != null ? recordId : "brak") +
+                ", szczegóły: '" + details + '\'' +
+                ", data utworzenia: " + createdAt ;
     }
 
 }
